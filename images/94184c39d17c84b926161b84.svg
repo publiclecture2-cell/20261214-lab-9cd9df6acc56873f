@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" role="img"><title>통합돌봄 수요·공급 유형별 시군구 수</title><rect width="660" height="300" fill="#f3f7ed"/><text x="22" y="38" fill="#142b23" font-size="24">전국 229개 시군구의 통합돌봄 수요·공급 유형</text>
+<text x="22" y="82" fill="#142b23" font-size="20">저수요·저공급</text><rect x="185" y="62" width="380.8" height="27" fill="#28614d"/><text x="577.8" y="82" fill="#142b23" font-size="20">119곳</text>
+<text x="22" y="135" fill="#142b23" font-size="20">고수요·저공급</text><rect x="185" y="115" width="188.8" height="27" fill="#97482d"/><text x="385.8" y="135" fill="#142b23" font-size="20">59곳</text>
+<text x="22" y="188" fill="#142b23" font-size="20">고수요·고공급</text><rect x="185" y="168" width="121.60000000000001" height="27" fill="#28614d"/><text x="318.6" y="188" fill="#142b23" font-size="20">38곳</text>
+<text x="22" y="241" fill="#142b23" font-size="20">저수요·고공급</text><rect x="185" y="221" width="41.6" height="27" fill="#28614d"/><text x="238.6" y="241" fill="#142b23" font-size="20">13곳</text>
+</svg>
