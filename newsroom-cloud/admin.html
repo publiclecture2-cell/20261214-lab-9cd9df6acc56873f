@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기사 관리 · 내손에복지</title>
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.control{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.8rem 0} label{display:block}
+input,select,textarea,button{font:inherit;max-width:100%} input[type=text],textarea{width:100%}
+textarea{min-height:40vh} button{cursor:pointer;padding:.35rem .65rem}
+#layout{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,3fr);gap:1.5rem}
+#list{max-height:24rem;overflow:auto} #list button{display:block;text-align:left;margin:.4rem 0}
+@media(max-width:700px){#layout{grid-template-columns:1fr}#list{max-height:12rem}}
+</style></head>
+<body><header><nav><a href="/">내손에복지</a> <strong>기사 관리</strong> <a href="/admin/card-studio">카드뉴스 편집</a></nav></header>
+<main><div class="control"><button id="new" type="button">새 기사 만들기</button><a id="preview" hidden>공개 기사 보기</a></div>
+<p id="status" role="status"></p>
+<div id="layout"><aside id="list" aria-label="기사 목록"></aside>
+<form id="edit">
+<label>제목 <input id="title" type="text" maxlength="180" required></label>
+<div class="control"><label>분류 <select id="category"><option value="">미분류</option><option>정치</option><option>경제</option><option>사회</option><option>문화</option></select></label>
+<label>상태 <select id="visible"><option value="0">비공개</option><option value="1">공개</option></select></label></div>
+<label>본문 <textarea id="body"></textarea></label>
+<div class="control"><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" aria-label="사진 파일"><input id="caption" placeholder="사진 설명" aria-label="사진 설명"><button id="add-photo" type="button">사진 추가</button></div>
+<div class="control"><input id="video" type="url" placeholder="유튜브 동영상 주소" aria-label="유튜브 동영상 주소"><button id="add-video" type="button">영상 추가</button></div>
+<p><button id="save">저장</button></p>
+</form></div></main>
+<script>
+const $=id=>document.getElementById(id);
+let id="";
+let position=0;
+function message(text){$("status").textContent=text;}
+async function request(path,options){
+ const response=await fetch(path,options);
+ if(!response.headers.get("Content-Type")?.includes("application/json"))throw new Error("편집자 인증을 확인해 주세요.");
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error || "저장하지 못했습니다.");
+ return result;
+}
+function load(item){
+ id=item.id||"";$("title").value=item.title||"";$("category").value=item.category||"";
+ $("visible").value=String(item.visible||0);
+ $("body").value=(item.body||"").replace(/^#[ \t]+[^\r\n]+\r?\n*/,"");
+ position=$("body").value.length;
+ $("preview").hidden=!(id&&item.visible);if(id)$("preview").href="/articles/"+id+".html";
+}
+async function list(){
+ const rows=await request("/api/cms");
+ $("list").replaceChildren(...rows.map(row=>{
+  const button=document.createElement("button");button.type="button";
+  button.textContent=row.title+" · "+(row.visible?"공개":"비공개");
+  button.onclick=async()=>{try{load(await request("/api/cms?id="+encodeURIComponent(row.id)));message("");}catch(e){message(e.message);}};
+  return button;
+ }));
+}
+function insert(text){$("body").setRangeText("\n\n"+text+"\n\n",position,position,"end");position=$("body").selectionEnd;$("body").focus();}
+for(const event of ["input","click","keyup","select"])$("body").addEventListener(event,()=>{position=$("body").selectionEnd;});
+$("new").onclick=()=>{load({});message("새 기사");$("title").focus();};
+$("add-photo").onclick=async()=>{
+ const file=$("photo").files[0];
+ if(!file||file.size>5*1024*1024){message("5MB 이하의 사진을 선택해 주세요.");return;}
+ $("save").disabled=$("add-photo").disabled=true;
+ try{
+  const result=await request("/api/cms/image",{method:"POST",headers:{"X-Newsroom-Action":"edit"},body:file});
+  const caption=$("caption").value.trim().replace(/[\[\]\r\n]/g," ")||"기사 사진";
+  insert("!["+caption+"]("+result.url+")");message("사진을 넣었습니다. 저장하면 기사에 반영됩니다.");
+ }catch(e){message(e.message);}finally{$("save").disabled=$("add-photo").disabled=false;}
+};
+$("add-video").onclick=()=>{
+ try{
+  const u=new URL($("video").value);
+  const [kind,segment]=u.pathname.split("/").filter(Boolean);
+  const videoId=u.hostname==="youtu.be"?kind:["www.youtube.com","youtube.com","m.youtube.com"].includes(u.hostname)?(kind==="watch"?u.searchParams.get("v"):["shorts","embed","live"].includes(kind)?segment:""):"";
+  if(u.protocol!=="https:"||!/^[\w-]{11}$/.test(videoId||""))throw new Error();
+  insert("[유튜브 영상](<"+u.href+">)");message("영상 재생 위치를 넣었습니다.");
+ }catch{message("유튜브 동영상 또는 Shorts 주소를 입력해 주세요.");}
+};
+$("edit").onsubmit=async event=>{
+ event.preventDefault();$("save").disabled=true;
+ try{
+  const item={id,title:$("title").value,category:$("category").value,visible:$("visible").value==="1",body:$("body").value};
+  const result=await request("/api/cms",{method:"POST",headers:{"X-Newsroom-Action":"edit","Content-Type":"application/json"},body:JSON.stringify(item)});
+  load({...item,id:result.id,visible:Number(item.visible)});await list();message("저장했습니다.");
+ }catch(e){message(e.message);}finally{$("save").disabled=false;}
+};
+list().catch(e=>message(e.message));
+</script></body></html>

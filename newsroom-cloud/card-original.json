@@ -1,0 +1,310 @@
+{
+  "title": "통합돌봄 전국 시행 첫해…수요 높고 공급 수준 낮은 시군구 59곳",
+  "source": "https://becomingkmib.gltr-ous.us/articles/94184c39d17c84b926161b84.html",
+  "cards": [
+    {
+      "color": "#172a3b",
+      "background": "original-cover.png",
+      "layers": [
+        {
+          "id": "edition",
+          "kind": "text",
+          "text": "내손에복지  /  기획 카드뉴스",
+          "x": 94,
+          "y": 72,
+          "w": 892,
+          "h": 47,
+          "size": 28,
+          "family": "sans",
+          "color": "#e9c98b",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "text": "전국 통합돌봄\n시행 첫해",
+          "x": 130,
+          "y": 176,
+          "w": 892,
+          "h": 198,
+          "size": 79,
+          "family": "sans",
+          "color": "#f9e3b0",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "text": "우리 동네에 돌봄은\n얼마나 닿았을까",
+          "x": 98,
+          "y": 390,
+          "w": 850,
+          "h": 115,
+          "size": 46,
+          "family": "sans",
+          "color": "#e9e8db",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 94,
+          "y": 1284,
+          "w": 890,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "color": "#172a3b",
+      "background": "original-launch.png",
+      "layers": [
+        {
+          "id": "edition",
+          "kind": "text",
+          "text": "내손에복지  /  전국 시행",
+          "x": 94,
+          "y": 72,
+          "w": 892,
+          "h": 47,
+          "size": 28,
+          "family": "sans",
+          "color": "#e9c98b",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "text": "3월 27일",
+          "x": 94,
+          "y": 155,
+          "w": 892,
+          "h": 142,
+          "size": 114,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "text": "2026년 이날부터\n지역사회 통합돌봄이\n전국에서 시작됐어요.",
+          "x": 98,
+          "y": 320,
+          "w": 860,
+          "h": 180,
+          "size": 48,
+          "family": "sans",
+          "color": "#e9e8db",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "source",
+          "kind": "text",
+          "text": "출처 · 보건복지부 통합돌봄 100일 운영 자료",
+          "x": 94,
+          "y": 1238,
+          "w": 892,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 94,
+          "y": 1284,
+          "w": 890,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "color": "#172a3b",
+      "background": "original-reach.png",
+      "layers": [
+        {
+          "id": "edition",
+          "kind": "text",
+          "text": "내손에복지  /  초기 운영 실적",
+          "x": 94,
+          "y": 72,
+          "w": 892,
+          "h": 47,
+          "size": 28,
+          "family": "sans",
+          "color": "#e9c98b",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "text": "3만 7,304명",
+          "x": 94,
+          "y": 155,
+          "w": 892,
+          "h": 119,
+          "size": 95,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "text": "전국 시행 뒤 6월 26일까지\n돌봄 서비스를 연계받은\n사람의 수예요.",
+          "x": 98,
+          "y": 320,
+          "w": 860,
+          "h": 180,
+          "size": 48,
+          "family": "sans",
+          "color": "#e9e8db",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "source",
+          "kind": "text",
+          "text": "출처 · 보건복지부 2026년 6월 26일 기준 집계",
+          "x": 94,
+          "y": 1238,
+          "w": 892,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 94,
+          "y": 1284,
+          "w": 890,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        }
+      ]
+    },
+    {
+      "color": "#172a3b",
+      "background": "original-regions.png",
+      "layers": [
+        {
+          "id": "edition",
+          "kind": "text",
+          "text": "내손에복지  /  지역별 격차",
+          "x": 94,
+          "y": 72,
+          "w": 892,
+          "h": 47,
+          "size": 28,
+          "family": "sans",
+          "color": "#e9c98b",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "title",
+          "kind": "text",
+          "text": "229곳 중 59곳",
+          "x": 94,
+          "y": 151,
+          "w": 892,
+          "h": 104,
+          "size": 83,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        },
+        {
+          "id": "subtitle",
+          "kind": "text",
+          "text": "전국 시군구 가운데 돌봄 수요가\n상대적으로 높고 공급 수준이\n낮은 곳이에요.",
+          "x": 98,
+          "y": 297,
+          "w": 880,
+          "h": 161,
+          "size": 43,
+          "family": "sans",
+          "color": "#e9e8db",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "source",
+          "kind": "text",
+          "text": "출처 · 보건복지부 2026년 10월 13일 실태조사",
+          "x": 94,
+          "y": 1100,
+          "w": 892,
+          "h": 47,
+          "size": 23,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "article",
+          "kind": "text",
+          "text": "원문 · 통합돌봄 전국 시행 첫해…수요 높고\n공급 수준 낮은 시군구 59곳\nhttps://becomingkmib.gltr-ous.us/articles/94184c39d17c84b926161b84.html",
+          "x": 94,
+          "y": 1153,
+          "w": 892,
+          "h": 71,
+          "size": 19,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 400,
+          "align": "left"
+        },
+        {
+          "id": "credit",
+          "kind": "text",
+          "text": "AI 삽화",
+          "x": 94,
+          "y": 1284,
+          "w": 890,
+          "h": 47,
+          "size": 24,
+          "family": "sans",
+          "color": "#ffffff",
+          "weight": 700,
+          "align": "left"
+        }
+      ]
+    }
+  ]
+}

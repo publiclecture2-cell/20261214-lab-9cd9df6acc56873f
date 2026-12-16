@@ -1,0 +1,26 @@
+name = "moondo-20261214-room-40"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "becomingkmib.gltr-ous.us/*", zone_name = "gltr-ous.us" }]
+
+[assets]
+directory = "../newsroom-public"
+binding = "ASSETS"
+run_worker_first = ["/", "/index.html", "/articles/*", "/planning.html", "/admin*", "/api/cms*", "/article-media/*"]
+html_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moondo-20261214-room-40-cms"
+database_id = "87856568-7cb1-4362-be68-32bf7cf0198f"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "moondo-20261214-room-40-cms-media"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true

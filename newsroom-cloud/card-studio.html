@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>카드뉴스 편집 · 내손에복지</title>
+<link rel="stylesheet" href="/card-studio/style.css">
+<script defer src="/card-studio/html-to-image.js"></script><script defer src="/card-studio/studio.js"></script>
+<body>
+<header><a href="/admin">← 기사 관리</a><h1>카드뉴스 편집</h1></header>
+<main>
+<section class="stage" aria-label="카드 미리보기">
+<nav><button id="prev">이전</button><output id="page"></output><button id="next">다음</button><button id="earlier">앞으로 옮기기</button><button id="later">뒤로 옮기기</button></nav>
+<div id="viewport"><div id="card"></div></div>
+</section>
+<aside>
+<div class="actions"><button id="original">기존 원본 불러오기</button><button id="new">새 카드 4장</button><button id="undo">되돌리기</button></div>
+<label>기사 제목 <input id="article-title" maxlength="250"></label>
+<label>원문 주소 <input id="source-url" type="url"></label>
+<label>카드 배경색 <input id="background" type="color"></label>
+<div class="actions"><button id="text">글자 추가</button><button id="remove">선택 요소 삭제</button></div>
+<label>이미지 파일 <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="actions"><button id="add-image">이미지 추가</button><button id="replace-image">선택 이미지 교체</button><button id="flattened">PNG를 카드 배경으로</button></div>
+<p>합쳐진 PNG는 배경으로 불러와 위에 글자나 그림을 추가할 수 있습니다. 기존 글자를 수정하려면 편집 가능한 원본을 불러오거나 새 카드에서 배경과 문구를 다시 넣으세요.</p>
+<fieldset id="format"><legend>선택한 글자</legend>
+<label>글꼴 <select id="family"><option value="sans">고딕</option><option value="serif">명조</option><option value="mono">고정폭</option></select></label>
+<label>크기 <input id="size" type="number" min="12" max="220"></label>
+<label>색상 <input id="color" type="color"></label>
+<label>굵기 <select id="weight"><option value="400">보통</option><option value="700">굵게</option></select></label>
+<label>정렬 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+</fieldset>
+<div class="actions"><button id="save">저장</button><button id="download">이 카드 PNG 내려받기</button></div>
+<p id="status" role="status"></p>
+</aside>
+</main></body></html>

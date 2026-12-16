@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내손에복지 뉴스룸</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/editor.js" defer></script>
+  <script src="/cms.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <h1>내손에복지 뉴스룸</h1>
+      <nav aria-label="뉴스룸 메뉴"><a href="/admin/card-studio">카드뉴스</a><a href="#cms">기사 관리</a><a href="#drafts">기사 초안</a><a href="#planning">기획기사</a><a href="#new">취재 기록</a><a href="#sources">취재 출처</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="run-times">
+      <div>마지막 확인 <strong id="last">불러오는 중</strong></div>
+      <div>다음 확인 <strong id="next">불러오는 중</strong></div>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="cms">
+      <h2>기사 관리</h2>
+      <form id="cms-create">
+        <label>새 기사 제목 <input name="title" maxlength="180" required></label>
+        <label>분류 <select name="category"><option value="">미분류</option><option>정치</option><option>경제</option><option>사회</option><option>문화</option></select></label>
+        <button type="submit">새 기사 만들기</button>
+      </form>
+      <p id="cms-status" role="status"></p>
+      <div id="cms-items"></div>
+    </section>
+    <section id="drafts">
+      <h2>기사 초안 <span id="draft-count"></span></h2>
+      <p id="criteria" class="muted"></p>
+      <ul id="draft-list"></ul>
+      <article id="draft-body" tabindex="-1" hidden></article>
+      <details id="review"><summary>최근 기사 검토</summary><ul id="reviews"></ul></details>
+    </section>
+    <section id="planning">
+      <h2>기획기사</h2>
+      <p><a href="/planning-ideas.md">2026년 연말 기획 후보 읽기</a></p>
+      <p id="planning-status" role="status"></p>
+      <ul id="planning-list"></ul>
+      <article id="planning-body" tabindex="-1" hidden></article>
+    </section>
+    <section id="new"><h2>취재 기록</h2><h3>새 글</h3><ul id="new-list"></ul><h3>심층취재</h3><ul id="planning-history"></ul></section>
+    <section id="sources"><h2>취재 출처</h2><div id="source-list"></div></section>
+  </main>
+</body>
+</html>
